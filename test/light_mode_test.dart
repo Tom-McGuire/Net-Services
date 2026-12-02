@@ -19,6 +19,7 @@ void main() {
     AppTheme.applyThemeMode('dark');
     if (SharedDeviceDatabase.instance.isInitialized) {
       await SharedDeviceDatabase.instance.setThemeMode('dark');
+      SharedDeviceDatabase.instance.close();
     }
   });
 
@@ -302,6 +303,7 @@ void main() {
         final recordCountBefore = viewModel.dnsRecords.length;
 
         await SharedDeviceDatabase.instance.setThemeMode('light');
+        await tester.pump(const Duration(milliseconds: 150));
         await tester.pumpAndSettle();
 
         expect(AppTheme.isDark, isFalse);
@@ -316,6 +318,7 @@ void main() {
         expect(viewModel.dnsRecords.length, equals(recordCountBefore));
 
         await SharedDeviceDatabase.instance.setThemeMode('dark');
+        await tester.pump(const Duration(milliseconds: 150));
         await tester.pumpAndSettle();
 
         expect(AppTheme.isDark, isTrue);
